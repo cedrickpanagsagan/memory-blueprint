@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Blueprint - Algorithm Testing</title>
+</head>
+<body>
+
+    <h1>Memory Blueprint</h1>
+    <p>First Fit Algorithm Testing</p>
+    <p>Open the browser console to view the results.</p>
+
+    <script src="algorithms.js"></script>
+
+    <script>
+        const blocks = [100, 500, 200, 300, 600];
+        const processes = [212, 417, 112, 426];
+
+        const result = firstFit(blocks, processes);
+
+        console.table(result.allocations);
+        console.log("Remaining Memory:", result.remainingMemory);
+    </script>
+
+</body>
+</html>

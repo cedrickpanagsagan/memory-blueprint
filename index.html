@@ -1,27 +1,260 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memory Blueprint - Algorithm Testing</title>
+
+    <title>Memory Blueprint | Visualizing Allocation Strategies</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>Memory Blueprint</h1>
-    <p>First Fit Algorithm Testing</p>
-    <p>Open the browser console to view the results.</p>
+    <!-- Application Header -->
+    <header class="app-header">
+        <div class="brand">
+            <h1>Memory Blueprint</h1>
+            <p>Visualizing Allocation Strategies</p>
+        </div>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="#simulator">Simulator</a>
+            <a href="#comparison">Comparison</a>
+            <a href="#algorithm-guide">Algorithm Guide</a>
+        </nav>
+    </header>
+
+    <main class="dashboard" id="simulator">
+
+        <!-- Dashboard Introduction -->
+        <section class="dashboard-heading">
+            <p class="eyebrow">MEMORY MANAGEMENT LAB</p>
+            <h2>Allocation Dashboard</h2>
+            <p>
+                Explore, visualize, and compare memory
+                allocation strategies using interactive workloads.
+            </p>
+        </section>
+
+        <!-- Memory Statistics -->
+        <section class="statistics">
+
+            <article class="stat-card">
+                <h3>Total Memory</h3>
+                <p id="total-memory">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Allocated Memory</h3>
+                <p id="allocated-memory">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Available Memory</h3>
+                <p id="available-memory">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Memory Utilization</h3>
+                <p id="memory-utilization">0%</p>
+            </article>
+
+        </section>
+
+        <!-- Simulation Configuration -->
+        <section class="panel configuration">
+            <h2>Simulation Configuration</h2>
+
+            <div class="input-group">
+                <label for="scenario">Workload Scenario</label>
+
+                <select id="scenario">
+                    <option value="academic">Academic Exercise</option>
+                    <option value="gaming">Gaming Workload</option>
+                    <option value="productivity">Productivity Workload</option>
+                    <option value="custom">Custom Workload</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="memory-unit">Memory Unit</label>
+
+                <select id="memory-unit">
+                    <option value="KiB">KiB (Kibibytes)</option>
+                    <option value="MiB">MiB (Mebibytes)</option>
+                    <option value="GiB">GiB (Gibibytes)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="memory-blocks">Memory Block Sizes</label>
+
+                <input
+                    type="text"
+                    id="memory-blocks"
+                    value="100, 500, 200, 300, 600"
+                    placeholder="Example: 100, 500, 200"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="process-sizes">Process Memory Requirements</label>
+
+                <input
+                    type="text"
+                    id="process-sizes"
+                    value="212, 417, 112, 426"
+                    placeholder="Example: 212, 417, 112"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="process-names">Process Names (Optional)</label>
+
+                <input
+                    type="text"
+                    id="process-names"
+                    placeholder="Example: Chrome, Discord, Valorant"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="algorithm">Allocation Strategy</label>
+
+                <select id="algorithm">
+                    <option value="firstFit">First Fit</option>
+                    <option value="bestFit">Best Fit</option>
+                    <option value="worstFit">Worst Fit</option>
+                </select>
+            </div>
+
+            <p id="input-error" role="alert"></p>
+
+            <div class="simulation-controls">
+                <button type="button" id="run-button">
+                    Run Simulation
+                </button>
+
+                <button type="button" id="step-button">
+                    Next Step
+                </button>
+
+                <button type="button" id="reset-button">
+                    Reset
+                </button>
+            </div>
+        </section>
+
+        <!-- Visual Memory Map -->
+        <section class="panel visualization">
+            <h2>Memory Blueprint</h2>
+            <p>Visual representation of allocated and available memory.</p>
+
+            <div id="memory-map">
+                <p>Run a simulation to display memory blocks.</p>
+            </div>
+
+            <p id="simulation-step" aria-live="polite">
+                Step 0
+            </p>
+        </section>
+
+        <!-- Process Allocation Results -->
+        <section class="panel results">
+            <h2>Process Allocation Results</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Application</th>
+                            <th>Memory Required</th>
+                            <th>Assigned Block</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="allocation-results">
+                        <tr>
+                            <td colspan="5">
+                                No simulation results yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Algorithm Comparison -->
+        <section class="panel comparison" id="comparison">
+            <h2>Algorithm Comparison</h2>
+
+            <p>
+                Compare allocation strategies using
+                identical memory and process inputs.
+            </p>
+
+            <button type="button" id="compare-button">
+                Compare All Algorithms
+            </button>
+
+            <div id="comparison-results">
+                <p>No comparison results yet.</p>
+            </div>
+        </section>
+
+        <!-- Algorithm Guide -->
+        <section class="panel algorithm-guide" id="algorithm-guide">
+            <h2>Understanding the Algorithms</h2>
+
+            <div class="algorithm-cards">
+
+                <article class="algorithm-card">
+                    <h3>First Fit</h3>
+                    <p>
+                        Allocates a process to the first available
+                        memory block with sufficient space.
+                    </p>
+                </article>
+
+                <article class="algorithm-card">
+                    <h3>Best Fit</h3>
+                    <p>
+                        Allocates a process to the smallest
+                        available block that can accommodate it.
+                    </p>
+                </article>
+
+                <article class="algorithm-card">
+                    <h3>Worst Fit</h3>
+                    <p>
+                        Allocates a process to the largest
+                        available memory block.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Application Footer -->
+    <footer class="app-footer">
+        <p>Memory Blueprint | Principles of Operating Systems</p>
+        <p>Final Capstone Project</p>
+        <p>
+            Educational simulation of contiguous memory allocation.
+            Does not measure or control actual system RAM.
+        </p>
+    </footer>
 
     <script src="algorithms.js"></script>
-
-    <script>
-        const blocks = [100, 500, 200, 300, 600];
-        const processes = [212, 417, 112, 426];
-
-        const result = firstFit(blocks, processes);
-
-        console.table(result.allocations);
-        console.log("Remaining Memory:", result.remainingMemory);
-    </script>
+    <script src="script.js"></script>
 
 </body>
+
 </html>

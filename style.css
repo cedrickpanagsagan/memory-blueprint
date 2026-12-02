@@ -623,3 +623,143 @@ td[colspan] {
     transition: none !important;
   }
 }
+
+/* ==============================
+   15. Dynamic Memory Visualization
+   ============================== */
+
+.memory-block {
+  margin-bottom: 24px;
+}
+
+.memory-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.memory-block-header strong {
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--primary-light);
+}
+
+.memory-block-header span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.memory-block-bar {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  overflow: hidden;
+  border: 1px solid #355373;
+  border-radius: 7px;
+  background: #263c56;
+}
+
+.memory-segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  white-space: nowrap;
+
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.memory-segment span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.allocated-segment {
+  color: #ffffff;
+  box-shadow: inset -1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.free-segment {
+  color: #94a3b8;
+
+  background: repeating-linear-gradient(
+    45deg,
+    #1b2d43,
+    #1b2d43 8px,
+    #22374f 8px,
+    #22374f 16px
+  );
+}
+
+.memory-block-details {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.memory-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+
+  padding-top: 16px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.allocation-warning {
+  margin-top: 18px;
+  padding: 12px 14px;
+
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 7px;
+
+  color: var(--danger);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .memory-block-bar {
+    min-height: 36px;
+  }
+
+  .memory-segment {
+    font-size: 10px;
+  }
+
+  .memory-block-details {
+    font-size: 10px;
+  }
+}

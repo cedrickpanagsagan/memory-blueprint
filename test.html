@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory Blueprint - Algorithm Testing</title>
     <link rel="icon" href="data:,">
 </head>
+
 <body>
 
     <h1>Memory Blueprint</h1>
@@ -43,7 +45,20 @@
             "Remaining Memory:",
             bestFitResult.remainingMemory
         );
+
+        // Worst Fit Test
+        console.log("===== WORST FIT RESULTS =====");
+
+        const worstFitResult = worstFit(blocks, processes);
+
+        console.table(worstFitResult.allocations);
+        console.log(
+            "Remaining Memory:",
+            worstFitResult.remainingMemory
+        );
+
     </script>
 
 </body>
+
 </html>

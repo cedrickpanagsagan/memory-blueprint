@@ -77,3 +77,46 @@ function bestFit(memoryBlocks, processSizes) {
         remainingMemory
     };
 }
+
+
+// Worst Fit Algorithm
+function worstFit(memoryBlocks, processSizes) {
+    const remainingMemory = [...memoryBlocks];
+    const allocations = [];
+
+    for (let i = 0; i < processSizes.length; i++) {
+        let allocatedBlock = -1;
+
+        for (let j = 0; j < remainingMemory.length; j++) {
+            if (remainingMemory[j] >= processSizes[i]) {
+                if (
+                    allocatedBlock === -1 ||
+                    remainingMemory[j] >
+                    remainingMemory[allocatedBlock]
+                ) {
+                    allocatedBlock = j;
+                }
+            }
+        }
+
+        if (allocatedBlock !== -1) {
+            remainingMemory[allocatedBlock] -= processSizes[i];
+        }
+
+        allocations.push({
+            process: i + 1,
+            size: processSizes[i],
+            block: allocatedBlock === -1
+                ? null
+                : allocatedBlock + 1,
+            status: allocatedBlock === -1
+                ? "Unallocated"
+                : "Allocated"
+        });
+    }
+
+    return {
+        allocations,
+        remainingMemory
+    };
+}

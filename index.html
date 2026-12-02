@@ -7,7 +7,7 @@
 
     <title>Memory Blueprint | Visualizing Allocation Strategies</title>
 
-    <link rel="icon" href="data:,">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -92,33 +92,20 @@
             <div class="input-group">
                 <label for="memory-blocks">Memory Block Sizes</label>
 
-                <input
-                    type="text"
-                    id="memory-blocks"
-                    value="100, 500, 200, 300, 600"
-                    placeholder="Example: 100, 500, 200"
-                >
+                <input type="text" id="memory-blocks" value="100, 500, 200, 300, 600"
+                    placeholder="Example: 100, 500, 200">
             </div>
 
             <div class="input-group">
                 <label for="process-sizes">Process Memory Requirements</label>
 
-                <input
-                    type="text"
-                    id="process-sizes"
-                    value="212, 417, 112, 426"
-                    placeholder="Example: 212, 417, 112"
-                >
+                <input type="text" id="process-sizes" value="212, 417, 112, 426" placeholder="Example: 212, 417, 112">
             </div>
 
             <div class="input-group">
                 <label for="process-names">Process Names (Optional)</label>
 
-                <input
-                    type="text"
-                    id="process-names"
-                    placeholder="Example: Chrome, Discord, Valorant"
-                >
+                <input type="text" id="process-names" placeholder="Example: Chrome, Discord, Valorant">
             </div>
 
             <div class="input-group">
@@ -130,6 +117,13 @@
                     <option value="worstFit">Worst Fit</option>
                 </select>
             </div>
+
+            <p class="simulation-disclaimer">
+                Workload memory requirements are illustrative
+                simulation values, not live measurements of
+                actual application RAM consumption.
+            </p>
+
 
             <p id="input-error" role="alert"></p>
 

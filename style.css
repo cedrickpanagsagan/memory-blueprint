@@ -763,3 +763,408 @@ td[colspan] {
     font-size: 10px;
   }
 }
+
+/* ==============================
+   16. Algorithm Comparison Dashboard
+   ============================== */
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.comparison-card {
+  min-width: 0;
+  padding: 20px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 10px;
+}
+
+.comparison-card h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.comparison-percentage {
+  font-size: 32px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 12px;
+}
+
+.comparison-bar {
+  height: 16px;
+  overflow: hidden;
+  background: var(--surface-secondary);
+  border-radius: 5px;
+  margin-bottom: 22px;
+}
+
+.comparison-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.comparison-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.comparison-stat span {
+  color: var(--text-secondary);
+}
+
+.comparison-stat strong {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.comparison-stat:last-child {
+  border-bottom: none;
+}
+
+.comparison-summary {
+  padding: 20px;
+  margin-top: 20px;
+
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary-light);
+  border-radius: 8px;
+}
+
+.comparison-summary h3 {
+  color: var(--primary-light);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.comparison-summary p {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.comparison-summary .comparison-note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1000px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   17. Final Interface Refinements
+   ============================== */
+
+/* Wider dashboard layout */
+
+.dashboard {
+  max-width: 1800px;
+  padding: 32px 3%;
+  gap: 22px;
+}
+
+@media (min-width: 1200px) {
+  .dashboard {
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
+}
+
+/* Application branding */
+
+.brand {
+  position: relative;
+  padding-left: 54px;
+}
+
+.brand::before {
+  content: "MB";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  background: linear-gradient(135deg, #173c65, #0d2138);
+
+  border: 1px solid #355373;
+  border-radius: 9px;
+
+  color: var(--primary-light);
+  font-family: Consolas, monospace;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Improved dashboard cards */
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  right: -25px;
+  bottom: -40px;
+
+  width: 120px;
+  height: 120px;
+
+  border: 1px solid rgba(96, 165, 250, 0.08);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.stat-card:hover {
+  background: var(--surface-secondary);
+}
+
+/* Panel heading refinements */
+
+.panel h2 {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Input readability */
+
+.input-group label {
+  font-weight: 600;
+}
+
+input,
+select {
+  font-size: 14px;
+  min-height: 46px;
+}
+
+#memory-blocks,
+#process-sizes {
+  font-family: Consolas, monospace;
+  letter-spacing: 0.2px;
+}
+
+#process-names {
+  font-size: 13px;
+}
+
+/* Button feedback */
+
+#run-button:not(:disabled):hover,
+#compare-button:not(:disabled):hover {
+  background: #3b82f6;
+  box-shadow: 0 4px 18px rgba(59, 130, 246, 0.22);
+}
+
+button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Memory block refinements */
+
+.memory-block {
+  margin-bottom: 26px;
+}
+
+.memory-block-bar {
+  min-height: 48px;
+}
+
+.memory-block-header strong {
+  letter-spacing: 1.5px;
+}
+
+.memory-segment {
+  position: relative;
+}
+
+.memory-segment:hover {
+  filter: brightness(1.15);
+}
+
+.memory-block-details {
+  font-size: 12px;
+}
+
+.memory-legend {
+  padding: 16px;
+  background: rgba(21, 38, 61, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Simulation progress indicator */
+
+#simulation-step {
+  padding: 13px 16px;
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary-light);
+  border-radius: 6px;
+
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Validation error presentation */
+
+#input-error:not(:empty) {
+  padding: 12px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 7px;
+}
+
+/* Comparison card refinement */
+
+.comparison-card {
+  transition: background 0.2s ease;
+}
+
+.comparison-card:hover {
+  background: var(--surface-secondary);
+}
+
+/* Scrollbar appearance */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30465f;
+  border: 2px solid var(--background);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #466381;
+}
+
+/* Final mobile adjustments */
+
+@media (max-width: 1000px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 20px 4%;
+    gap: 16px;
+  }
+
+  .brand h1 {
+    font-size: 21px;
+  }
+
+  .brand p {
+    font-size: 10px;
+  }
+
+  .memory-block-bar {
+    min-height: 38px;
+  }
+
+  .memory-block-details {
+    font-size: 10px;
+  }
+
+  .comparison-percentage {
+    font-size: 26px;
+  }
+
+  .stat-card p {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison-card {
+    transition: none;
+  }
+}
+
+.simulation-disclaimer {
+  margin-top: 16px;
+  padding: 11px 12px;
+
+  background: rgba(96, 165, 250, 0.05);
+  border-left: 2px solid var(--primary-light);
+  border-radius: 4px;
+
+  color: var(--text-secondary);
+  font-size: 11px !important;
+  line-height: 1.6;
+}
+
+/* ==============================
+   18. Memory Segment Labels
+   ============================== */
+
+.memory-segment {
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0;
+  text-align: center;
+  min-height: 52px;
+}
+
+.segment-name {
+  max-width: 100%;
+  padding: 0 4px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.segment-size {
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .segment-name {
+    font-size: 10px;
+  }
+
+  .segment-size {
+    font-size: 9px;
+  }
+}
